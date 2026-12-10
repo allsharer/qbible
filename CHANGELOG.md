@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.0 — 2026-12-10
 
 - References: `..` works anywhere `-` does, so `joh 2v1..4` is John 2:1-4 and `joh 2:1..`
   reads to the end of the chapter. Before, a trailing `..` was dropped and `joh 2:1..` showed

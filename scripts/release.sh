@@ -21,8 +21,12 @@ echo "== Debian package"
 scripts/build-deb.sh
 scripts/test-deb.sh "dist/qbible_${VERSION}_all.deb"
 echo "== Source tarball"
+# Android build output (see android/.gitignore) is excluded at any depth under android/.
 tar --exclude=./build --exclude=./dist --exclude=./node_modules --exclude='*/__pycache__' \
-    --exclude=./.git --transform "s|^\.|qbible-$VERSION|" -czf "dist/qbible-$VERSION.tar.gz" .
+    --exclude=./.git \
+    --exclude='./android/build' --exclude='./android/*/build' --exclude='./android/.gradle' \
+    --exclude='./android/.kotlin' --exclude='./android/.idea' --exclude='./android/captures' \
+    --exclude='./android/local.properties' --exclude='*.iml' --transform "s|^\.|qbible-$VERSION|" -czf "dist/qbible-$VERSION.tar.gz" .
 ( cd dist && sha256sum "qbible_${VERSION}_all.deb" "qbible-$VERSION.tar.gz" > SHA256SUMS )
 echo "== Done"
 cat dist/SHA256SUMS
