@@ -184,6 +184,7 @@ qbible mar 4:1-5:2               # Mark 4:1 to Mark 5:2
 qbible mar 4:1-                  # Mark 4:1 to the last verse of chapter 4 (Mark 4:1-41)
 qbible 1sam 4:1                  # numbered books need no space: 1 Samuel 4:1
 qbible mar 4v1-5v2               # 'v' works anywhere ':' does
+qbible joh 2v1..4                # '..' works anywhere '-' does: John 2:1-4
 ```
 
 Books can be typed as standard three-letter abbreviations, case-insensitive: `Gen Exo Lev Num

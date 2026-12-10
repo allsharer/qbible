@@ -67,9 +67,12 @@ private val NUM_PATTERNS = listOf(
 )
 private const val MAX_NUMBER = 999
 
+private val DOTS_RE = Regex("\\.{2,}")
+
 private fun normaliseInput(text: String): String {
     var t = text.replace(' ', ' ')
     for (d in DASHES) t = t.replace(d, '-')
+    t = DOTS_RE.replace(t, "-") // "2:1..4" means "2:1-4"; before trailing dots are stripped
     t = WS_RUN_RE.replace(t, " ").trim()
     return t.trimEnd('.', ';', ',')
 }

@@ -11,7 +11,7 @@ Supported input forms (case-insensitive, flexible spacing)::
     John 3               whole chapter
     Genesis 1-3          chapter range
     John 3:16            one verse      (also 3.16, 3 16, 3v16)
-    John 3:16-21         verse range    (hyphen, en dash or em dash)
+    John 3:16-21         verse range    (hyphen, en dash, em dash or "..")
     John 3:16-3:21       the same range, end chapter repeated
     John 3:16-           verse 16 to the end of the chapter
     Genesis 1:1-2:3      range across chapters
@@ -131,6 +131,7 @@ def _normalise_input(text: str) -> str:
     t = text.replace(" ", " ")
     for d in _DASHES:
         t = t.replace(d, "-")
+    t = re.sub(r"\.{2,}", "-", t)  # "2:1..4" means "2:1-4"; before trailing dots are stripped
     t = re.sub(r"\s+", " ", t).strip().rstrip(".;,")
     return t
 

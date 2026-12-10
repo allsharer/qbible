@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- References: `..` works anywhere `-` does, so `joh 2v1..4` is John 2:1-4 and `joh 2:1..`
+  reads to the end of the chapter. Before, a trailing `..` was dropped and `joh 2:1..` showed
+  only John 2:1. Same change in the Android app's parser.
+
 ## 1.3.0 — 2026-11-23
 
 - CLI: `read` may be left out, so `qbible mar 4:15` reads Mark 4:15. A first word that is
